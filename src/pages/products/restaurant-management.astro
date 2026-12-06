@@ -1,0 +1,123 @@
+---
+import LandingLayout from '@/layouts/LandingLayout.astro';
+import Hero from '@/components/tabill/Hero.astro';
+import AppPreviewSection from '@/components/tabill/AppPreviewSection.astro';
+import RestaurantWorkflow from '@/components/tabill/RestaurantWorkflow.astro';
+import POSShowcase from '@/components/tabill/POSShowcase.astro';
+import KitchenManagement from '@/components/tabill/KitchenManagement.astro';
+import InventoryShowcase from '@/components/tabill/InventoryShowcase.astro';
+import ModuleIndex from '@/components/tabill/ModuleIndex.astro';
+import ReportsShowcase from '@/components/tabill/ReportsShowcase.astro';
+import BusinessTypes from '@/components/tabill/BusinessTypes.astro';
+import FAQ from '@/components/tabill/FAQ.astro';
+import DemoEnquiry from '@/components/tabill/DemoEnquiry.astro';
+---
+
+<LandingLayout
+  title="Restaurant Billing Software & POS | Tabill by Veltron"
+  description="Manage restaurant billing, POS, kitchen orders, inventory, tables and reservations with Tabill by Veltron. Request a personalized demo."
+  canonical="https://veltron.in/products/restaurant-management"
+>
+  <main id="top">
+    <Hero />
+    <AppPreviewSection />
+    <RestaurantWorkflow />
+    <POSShowcase />
+    <KitchenManagement />
+    <InventoryShowcase />
+    <ModuleIndex />
+    <ReportsShowcase />
+    <BusinessTypes />
+    <FAQ />
+    <DemoEnquiry />
+  </main>
+
+  <!-- Compatible standalone closing wrapper for host Veltron footer integration -->
+  <footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+    <div class="wrap">
+      <div class="closing__cta close--type">
+        <div class="section-head">
+          <h2 id="close-h">Explore Tabill for your restaurant</h2>
+          <p>Review the interactive 16-module workspace or connect with Veltron in Chennai.</p>
+        </div>
+        <a
+          class="btn btn--primary btn--xl btn--wide"
+          href="#demo-enquiry"
+          data-track="demo_cta_click"
+        >
+          Request a Demo
+          <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+            <path class="m-arrow__stem" d="M1 6h8" />
+            <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+          </svg>
+        </a>
+      </div>
+
+      <div class="closing__links">
+        <div class="grid">
+          <div class="span-4 stack-4">
+            <a class="nav__logo" href="#top">
+              Tabill by Veltron
+            </a>
+            <p class="footer__lede">
+              Restaurant billing, kitchen orders, inventory and business
+              management by Veltron Sysmatic Solution Pvt. Ltd., Chennai.
+            </p>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Product</h3>
+            <ul>
+              <li><a href="#app-preview" data-select-module="dashboard">Interactive Preview</a></li>
+              <li><a href="#pos-billing">POS Billing</a></li>
+              <li><a href="#kitchen-tables">KOT &amp; Tables</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Modules</h3>
+            <ul>
+              <li><a href="#inventory-costs">Inventory &amp; BOM</a></li>
+              <li><a href="#modules">All 16 Modules</a></li>
+              <li><a href="#reports">Reports</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Use Cases</h3>
+            <ul>
+              <li><a href="#business-types">Restaurants &amp; Cafes</a></li>
+              <li><a href="#faq">POS FAQ</a></li>
+            </ul>
+          </div>
+          <div class="span-2 footer__col">
+            <h3>Veltron</h3>
+            <ul>
+              <li><a href="https://veltron.in/" rel="noopener noreferrer">veltron.in</a></li>
+              <li><a href="https://tabill.veltron.in/" rel="noopener noreferrer">Tabill App</a></li>
+              <li><a href="#demo-enquiry">Demo Enquiry</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer__legal">
+          <span>&copy; 2026 Veltron Sysmatic Solution Pvt. Ltd. · Chennai, India</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    document.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var link = target.closest('[data-select-module]');
+      if (!link) return;
+      var modId = link.getAttribute('data-select-module');
+      if (!modId) return;
+      if (typeof window.tabillSelectModule === 'function') {
+        window.tabillSelectModule(modId);
+      } else {
+        window.dispatchEvent(
+          new CustomEvent('tabill:select-module', { detail: { moduleId: modId } }),
+        );
+      }
+    });
+  </script>
+</LandingLayout>

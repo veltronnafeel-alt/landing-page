@@ -1,0 +1,139 @@
+---
+const steps = [
+  {
+    num: '01',
+    title: 'Take an Order',
+    detail: 'Dine-in table or takeaway order entry at the counter',
+    fragLeft: 'Table T-04',
+    fragRight: '3 dishes',
+    badgeClass: 'tb-badge--busy',
+  },
+  {
+    num: '02',
+    title: 'Coordinate Kitchen',
+    detail: 'Organize Kitchen Order Tickets for preparation',
+    fragLeft: 'KOT-218',
+    fragRight: 'Preparing',
+    badgeClass: 'tb-badge--warn',
+  },
+  {
+    num: '03',
+    title: 'Prepare Restaurant Bill',
+    detail: 'Review item quantities and order subtotal in ₹',
+    fragLeft: 'Order #1044',
+    fragRight: '₹730',
+    badgeClass: 'tb-badge--busy',
+  },
+  {
+    num: '04',
+    title: 'Manage Inventory',
+    detail: 'Track ingredients, BOM recipes and wastage logs',
+    fragLeft: 'Paneer stock',
+    fragRight: '6.2 kg',
+    badgeClass: 'tb-badge--ok',
+  },
+  {
+    num: '05',
+    title: 'Review Reports',
+    detail: 'Inspect sales, orders and operating expenses',
+    fragLeft: 'Daily sales',
+    fragRight: '₹48,620',
+    badgeClass: 'tb-badge--info',
+  },
+];
+---
+
+<section
+  class="section"
+  id="workflow"
+  style="--h: 1;"
+  data-moment="word-highlight"
+  aria-labelledby="workflow-h"
+>
+  <div class="wrap grid">
+    <div class="span-5 split-col tb-workflow-copy">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <h2 id="workflow-h">
+          One Restaurant Management System. <span class="muted">From Order to Report.</span>
+        </h2>
+      </div>
+      <p class="mo-wh__text">
+        A restaurant runs on hundreds of everyday decisions — what to serve,
+        which orders are pending, what ingredients are available and how much
+        the business is spending. Tabill brings these activities together so
+        your team can manage daily operations from <strong>one platform</strong>.
+      </p>
+      <div style="margin-top: 20px;">
+        <a
+          class="link"
+          href="#app-preview"
+          data-select-module="orders"
+          data-track="module_explore"
+          data-track-module="orders"
+        >
+          Inspect connected order lifecycle
+        </a>
+      </div>
+    </div>
+
+    <div class="span-6 start-7">
+      <div
+        class="ui ui-tabill tb-ui-card"
+        data-tb-slideshow
+        data-slide-interval="2800"
+        role="region"
+        aria-label="End-to-end Tabill restaurant workflow pipeline slideshow"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #e2e8f0;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:14px;color:#0f172a;">Connected Outlet Pipeline</strong>
+            <div style="font-size:12px;color:#475569;" data-slide-badge>
+              01 · Take an Order · Table T-04
+            </div>
+          </div>
+          <span class="tb-badge tb-badge--busy" data-slide-step>01 / 05</span>
+        </div>
+
+        <div class="tb-hero-progress" style="margin-bottom:10px;" aria-hidden="true">
+          <span class="tb-hero-progress__bar is-running" data-slide-progress></span>
+        </div>
+
+        <div class="tb-pipeline-list" role="tablist" aria-label="Workflow stages">
+          {steps.map((s, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-slide-tab={s.num}
+              class={`tb-pipeline-row tb-pipeline-row--btn ${idx === 0 ? 'is-active' : ''}`}
+            >
+              <div class="tb-pipeline-row__num">{s.num}</div>
+              <div class="tb-pipeline-row__info">
+                <strong>{s.title}</strong>
+                <span>{s.detail}</span>
+              </div>
+              <div class="tb-pipeline-row__state">
+                <span style="font-size:11px;color:#475569;">{s.fragLeft}</span>
+                <span class={`tb-badge ${s.badgeClass}`}>{s.fragRight}</span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        <div style="margin-top:10px;background:#fffaf5;border:1px solid rgba(194,59,0,0.22);border-radius:8px;padding:8px 10px;">
+          {steps.map((s, idx) => (
+            <div
+              data-slide-panel={s.num}
+              data-slide-label={`${s.num} · ${s.title} · ${s.fragLeft}`}
+              hidden={idx !== 0}
+              style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:#1e293b;"
+            >
+              <span><strong>Active Stage {s.num}:</strong> {s.detail}</span>
+              <span class={`tb-badge ${s.badgeClass}`}>{s.fragRight}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

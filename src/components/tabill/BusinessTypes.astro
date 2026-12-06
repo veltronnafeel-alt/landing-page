@@ -1,0 +1,80 @@
+---
+const formats = [
+  {
+    title: 'Restaurants',
+    desc: 'Organize dining tables, orders, kitchen activities, restaurant billing and inventory from one application.',
+    target: 'tables',
+    icon: 'M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7',
+  },
+  {
+    title: 'Cafes',
+    desc: 'Explore cafe billing software that brings menu items, order entry and everyday transactions into a centralized workspace.',
+    target: 'pos',
+    icon: 'M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z',
+  },
+  {
+    title: 'Cloud Kitchens',
+    desc: 'Manage food order records, kitchen activities, recipe ingredients and inventory through organized workflows.',
+    target: 'kot',
+    icon: 'M5 4h14v17H5zM9 10h6M9 14h4',
+  },
+  {
+    title: 'Quick-Service Restaurants',
+    desc: 'Explore a dedicated POS workspace designed around everyday order entry and billing activities.',
+    target: 'pos',
+    icon: 'M13 2 3 14h9l-1 8 10-12h-9l1-8z',
+  },
+  {
+    title: 'Takeaway Outlets',
+    desc: 'Organize customer orders, menu selections and billing from a single interface.',
+    target: 'orders',
+    icon: 'M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18M16 10a4 4 0 0 1-8 0',
+  },
+];
+---
+
+<section
+  class="section"
+  id="business-types"
+  style="--h: 1;"
+  data-moment="iris-opens"
+  data-moment-opts='{"from": "surface"}'
+  aria-labelledby="business-h"
+>
+  <div class="wrap">
+    <div class="section-head" style="max-width: 64ch; margin-bottom: 16px;">
+      <h2 id="business-h">
+        Built Around the Way Food Businesses Operate.
+      </h2>
+      <p style="font-size: 16px; line-height: 1.5; color: var(--p-muted); margin-top: 8px;">
+        Applicable use cases for restaurant management workflows: confirm
+        specific outlet needs with the Veltron product team.
+      </p>
+    </div>
+
+    <div class="tb-biz-ledger">
+      {formats.map((f) => (
+        <article class="tb-biz-card">
+          <div class="tb-biz-card__head">
+            <span class="tb-biz-card__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d={f.icon} />
+              </svg>
+            </span>
+            <h3>{f.title}</h3>
+          </div>
+          <p>{f.desc}</p>
+          <a
+            href="#app-preview"
+            class="link"
+            data-select-module={f.target}
+            data-track="module_explore"
+            data-track-module={f.target}
+          >
+            See workflow
+          </a>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

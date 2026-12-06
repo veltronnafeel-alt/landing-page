@@ -1,0 +1,89 @@
+---
+const faqs = [
+  {
+    q: 'What is restaurant billing software?',
+    a: 'Software that helps food businesses manage customer orders, prepare bills and organize transaction records digitally.',
+  },
+  {
+    q: 'What is Tabill restaurant POS?',
+    a: 'A restaurant management platform by Veltron combining POS billing, orders, kitchen, inventory, reservations and administration modules.',
+  },
+  {
+    q: 'What is the difference between restaurant POS software and restaurant management software?',
+    a: 'Restaurant POS handles counter orders and billing; a management system adds kitchen operations, inventory, expenses, reservations and reporting.',
+  },
+  {
+    q: 'What is KOT in restaurant software?',
+    a: 'Kitchen Order Ticket: communicates order items to kitchen stations so food preparation stays organized.',
+  },
+  {
+    q: 'Does Tabill include restaurant inventory software?',
+    a: 'Yes. Tabill includes inventory, recipe management (BOM) and food wastage modules to organize ingredient records.',
+  },
+  {
+    q: 'Can I manage restaurant tables and reservations using Tabill?',
+    a: 'Yes. Dedicated Tables and Reservations modules organize dining floor states and customer bookings.',
+  },
+  {
+    q: 'Is Tabill suitable for cafes?',
+    a: 'Tabill covers menu, POS, orders, inventory and reporting for cafes. Contact Veltron to confirm your workflow.',
+  },
+  {
+    q: 'How much does Tabill restaurant POS cost?',
+    a: 'Contact Veltron to discuss your outlet requirements and receive current pricing and implementation details.',
+  },
+  {
+    q: 'Is Tabill available for restaurants in Chennai?',
+    a: 'Connect with the Veltron team in Chennai to discuss your restaurant needs and arrange a product demo.',
+  },
+  {
+    q: 'How can I request a Tabill demo?',
+    a: 'Use the demo enquiry section below or email Veltron to schedule a guided platform walkthrough.',
+  },
+];
+---
+
+<section
+  class="section ground-surface"
+  id="faq"
+  style="--h: 1;"
+  aria-labelledby="faq-h"
+>
+  <div class="wrap">
+    <div class="section-head--split" style="margin-bottom: 14px;">
+      <div>
+        <h2 id="faq-h">
+          Everything You Want to Know Before Choosing a Restaurant POS.
+        </h2>
+        <p style="font-size: 16px; line-height: 1.45; color: var(--p-muted); margin-top: 6px;">
+          Clear answers about billing, KOT workflows, inventory and arranging a
+          walkthrough with Veltron.
+        </p>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <span class="tb-mod-group__icon" style="width:28px;height:28px;" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.5 9.5a2.5 2.5 0 0 1 5 0c0 1.8-2.5 2.2-2.5 4M12 17h.01" />
+          </svg>
+        </span>
+        <a
+          href="#demo-enquiry"
+          class="link"
+          data-track="demo_cta_click"
+        >
+          Proceed to Demo Enquiry
+        </a>
+      </div>
+    </div>
+
+    <dl class="tb-faq-grid">
+      {faqs.map((item) => (
+        <div class="tb-faq-entry">
+          <dt>{item.q}</dt>
+          <dd>{item.a}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

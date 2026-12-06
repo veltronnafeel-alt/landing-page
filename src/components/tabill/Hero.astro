@@ -1,0 +1,376 @@
+---
+import { TABILL_MODULES } from '@/data/tabill-modules';
+---
+
+<section
+  class="hero hero--split tb-hero"
+  id="hero"
+  data-enter
+  aria-labelledby="hero-h"
+>
+  <a class="skip-link" href="#app-preview">Skip to content</a>
+  <div class="wrap">
+    <div class="hero-text grid hero-split">
+      <div class="hero__text hero-copy span-5">
+        <p class="tb-kicker">
+          <span class="tb-kicker__dot" aria-hidden="true"></span>
+          Tabill — Smart Restaurant POS
+        </p>
+        <h1 id="hero-h">
+          Restaurant Billing Software That Goes Beyond Billing.
+        </h1>
+        <p class="hero__lead">
+          From taking orders and preparing food to managing bills, stock and
+          expenses, Tabill brings your restaurant's everyday operations into one
+          connected restaurant management system.
+        </p>
+        <div class="btn-row">
+          <a
+            class="btn btn--primary"
+            href="#demo-enquiry"
+            data-track="demo_cta_click"
+          >
+            Request a Demo
+            <svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+              <path class="m-arrow__stem" d="M1 6h8" />
+              <path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+            </svg>
+          </a>
+          <a
+            class="btn btn--secondary"
+            href="#app-preview"
+            data-track="module_explore"
+            data-track-module="dashboard"
+          >
+            Explore Product
+          </a>
+        </div>
+        <p class="tb-hero-micro">
+          See how Tabill fits your restaurant's daily workflow.
+        </p>
+        <p class="tb-hero-fact">
+          <strong>16 modules</strong> covering Restaurant Operations, Kitchen
+          Management, Inventory and Business Administration.
+        </p>
+      </div>
+
+      <div class="hero-visual span-6 start-7">
+        <div
+          class="ui ui-tabill tb-hero-frame"
+          data-tb-hero-preview
+          role="region"
+          aria-label="Tabill Smart Restaurant POS workspace preview"
+        >
+          <div class="tb-hero-frame__bar">
+            <div class="tb-lights" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="tb-hero-frame__badge" data-hero-badge>
+              POS Billing · Live Counter
+            </span>
+          </div>
+          <div class="tb-hero-progress" aria-hidden="true">
+            <span class="tb-hero-progress__bar is-running" data-hero-progress></span>
+          </div>
+
+          <div class="tb-hero-frame__body">
+            <div class="tb-hero-frame__rail">
+              <div class="tb-hero-frame__brand">
+                <svg width="24" height="24" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <rect width="36" height="36" rx="8" fill="#c23b00" />
+                  <path d="M12 16.5c-1.5 0-2.6-1.1-2.6-2.5 0-1.3 1-2.4 2.2-2.5.4-1.7 1.9-3 3.8-3 1.1 0 2.1.5 2.6 1.2.6-.7 1.5-1.2 2.6-1.2 1.9 0 3.4 1.3 3.8 3 1.2.1 2.2 1.2 2.2 2.5 0 1.4-1.1 2.5-2.6 2.5H12Z" fill="#fff"/>
+                  <rect x="11.5" y="18" width="13" height="2.4" rx="1.2" fill="#fff"/>
+                  <path d="M18 20.5v7.5M14.2 27.5h7.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                <div style="line-height:1.15;">
+                  <strong style="display:block;font-size:13px;color:#b83800;">Tabill</strong>
+                  <span style="font-size:11px;color:#475569;">Restaurant POS</span>
+                </div>
+              </div>
+
+              <div class="tb-hero-frame__nav" role="group" aria-label="Quick Tabill workspace views">
+                <button
+                  type="button"
+                  class="tb-hero-frame__nav-btn is-active"
+                  aria-pressed="true"
+                  data-hero-tab="pos"
+                >
+                  POS Billing
+                </button>
+                <button
+                  type="button"
+                  class="tb-hero-frame__nav-btn"
+                  aria-pressed="false"
+                  data-hero-tab="tables"
+                >
+                  Tables &amp; Floor
+                </button>
+                <button
+                  type="button"
+                  class="tb-hero-frame__nav-btn"
+                  aria-pressed="false"
+                  data-hero-tab="kot"
+                >
+                  KOT / Kitchen
+                </button>
+                <button
+                  type="button"
+                  class="tb-hero-frame__nav-btn"
+                  aria-pressed="false"
+                  data-hero-tab="inventory"
+                >
+                  Inventory
+                </button>
+              </div>
+            </div>
+
+            <div class="tb-hero-frame__main">
+              <div class="tb-hero-kpis">
+                <div class="tb-hero-kpi">
+                  <span>Daily Counter Total</span>
+                  <strong>₹48,620</strong>
+                </div>
+                <div class="tb-hero-kpi">
+                  <span>Platform Scope</span>
+                  <strong>{TABILL_MODULES.length} Modules</strong>
+                </div>
+              </div>
+
+              <div class="tb-hero-slides">
+                <div class="tb-hero-bill" data-hero-panel="pos" data-hero-label="POS Billing · Live Counter">
+                  <div class="tb-hero-bill__head">
+                    <span>Table T-04 · Dine-in Order</span>
+                    <span class="tb-badge tb-badge--busy">Open Bill</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>2× Ghee Roast Masala Dosa</span>
+                    <strong>₹320</strong>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>1× Paneer Tikka Platter</span>
+                    <strong>₹290</strong>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>2× Madras Filter Coffee</span>
+                    <strong>₹120</strong>
+                  </div>
+                  <div class="tb-hero-bill__row tb-hero-mobile-hide" style="padding-top:4px;border-top:1px dashed #e2e8f0;">
+                    <span style="font-size:12px;color:#475569;">KOT-218 · South Counter (Dine-in)</span>
+                    <span class="tb-badge tb-badge--busy">Preparing</span>
+                  </div>
+                  <div class="tb-hero-bill__row tb-hero-mobile-hide">
+                    <span style="font-size:12px;color:#475569;">KOT-219 · Beverage Bar</span>
+                    <span class="tb-badge tb-badge--ok">Ready to Serve</span>
+                  </div>
+                  <div class="tb-hero-bill__foot">
+                    <span>Order Subtotal</span>
+                    <span style="color:#b83800;">₹730</span>
+                  </div>
+                </div>
+
+                <div class="tb-hero-bill" data-hero-panel="tables" data-hero-label="Tables & Floor · Dining View" hidden>
+                  <div class="tb-hero-bill__head">
+                    <span>Main Hall &amp; Courtyard</span>
+                    <span class="tb-badge tb-badge--ok">4 Available</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Table T-01 · Main Hall (4 seats)</span>
+                    <span class="tb-badge tb-badge--busy">Occupied</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Table T-03 · Main Hall (4 seats)</span>
+                    <span class="tb-badge tb-badge--warn">Billing</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Table T-04 · Family Booth (6 seats)</span>
+                    <span class="tb-badge tb-badge--busy">Order #1044</span>
+                  </div>
+                  <div class="tb-hero-bill__row tb-hero-mobile-hide" style="padding-top:4px;border-top:1px dashed #e2e8f0;">
+                    <span>Table T-05 · Main Hall (4 seats)</span>
+                    <span class="tb-badge tb-badge--info">Reserved 19:30</span>
+                  </div>
+                  <div class="tb-hero-bill__foot">
+                    <span>Dining Floor Capacity</span>
+                    <span style="color:#b83800;">6 / 10 Active</span>
+                  </div>
+                </div>
+
+                <div class="tb-hero-bill" data-hero-panel="kot" data-hero-label="KOT / Kitchen · Active Tickets" hidden>
+                  <div class="tb-hero-bill__head">
+                    <span>Kitchen Order Tickets</span>
+                    <span class="tb-badge tb-badge--busy">3 Active</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>KOT-218 · South Counter (T-04)</span>
+                    <span class="tb-badge tb-badge--busy">Preparing</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>KOT-219 · Tandoor (T-04)</span>
+                    <span class="tb-badge tb-badge--warn">Queued</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>KOT-217 · Main Kitchen (C-01)</span>
+                    <span class="tb-badge tb-badge--busy">Preparing</span>
+                  </div>
+                  <div class="tb-hero-bill__row tb-hero-mobile-hide" style="padding-top:4px;border-top:1px dashed #e2e8f0;">
+                    <span>KOT-215 · Beverages (T-01)</span>
+                    <span class="tb-badge tb-badge--ok">Ready</span>
+                  </div>
+                  <div class="tb-hero-bill__foot">
+                    <span>Kitchen Dispatch Queue</span>
+                    <span style="color:#b83800;">Live Sync</span>
+                  </div>
+                </div>
+
+                <div class="tb-hero-bill" data-hero-panel="inventory" data-hero-label="Inventory · Stock Ledger" hidden>
+                  <div class="tb-hero-bill__head">
+                    <span>Kitchen Ingredient Ledger</span>
+                    <span class="tb-badge tb-badge--info">Stocked</span>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Basmati Rice (Aged · Dry Rack A2)</span>
+                    <strong>42.5 kg</strong>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Fresh Malai Paneer (Chiller 01)</span>
+                    <strong>6.2 kg</strong>
+                  </div>
+                  <div class="tb-hero-bill__row">
+                    <span>Pure Cow Ghee (Dry Rack B1)</span>
+                    <strong>14.0 L</strong>
+                  </div>
+                  <div class="tb-hero-bill__row tb-hero-mobile-hide" style="padding-top:4px;border-top:1px dashed #e2e8f0;">
+                    <span style="font-size:12px;color:#475569;">BOM Deductions · Ghee Roast &amp; Paneer</span>
+                    <span class="tb-badge tb-badge--ok">Tracked</span>
+                  </div>
+                  <div class="tb-hero-bill__foot">
+                    <span>Monitored Stock Status</span>
+                    <span style="color:#b83800;">4 Categories</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tb-hero-frame__foot">
+            <div class="tb-hero-slide-meta">
+              <span class="tb-hero-dots" aria-hidden="true">
+                <span class="is-active" data-hero-dot="pos"></span>
+                <span data-hero-dot="tables"></span>
+                <span data-hero-dot="kot"></span>
+                <span data-hero-dot="inventory"></span>
+              </span>
+              <span class="tb-hero-slide-step" data-hero-step>01 / 04</span>
+            </div>
+            <a
+              href="#app-preview"
+              class="tb-hero-foot-link"
+              data-track="module_explore"
+              data-track-module="dashboard"
+            >
+              Open 16-module workspace →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-tb-hero-preview]');
+    if (!root) return;
+    var tabs = Array.prototype.slice.call(root.querySelectorAll('[data-hero-tab]'));
+    var panels = Array.prototype.slice.call(root.querySelectorAll('[data-hero-panel]'));
+    var dots = Array.prototype.slice.call(root.querySelectorAll('[data-hero-dot]'));
+    var badgeEl = root.querySelector('[data-hero-badge]');
+    var stepEl = root.querySelector('[data-hero-step]');
+    var progressEl = root.querySelector('[data-hero-progress]');
+    var order = tabs.map(function (t) { return t.getAttribute('data-hero-tab'); });
+    var currentIdx = 0;
+    var paused = false;
+    var timer = null;
+    var INTERVAL = 3400;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function restartProgress() {
+      if (!progressEl || reduced) return;
+      progressEl.classList.remove('is-running');
+      void progressEl.offsetWidth;
+      progressEl.classList.add('is-running');
+    }
+
+    function showSlide(target) {
+      var idx = order.indexOf(target);
+      if (idx >= 0) currentIdx = idx;
+      tabs.forEach(function (t) {
+        var on = t.getAttribute('data-hero-tab') === target;
+        t.classList.toggle('is-active', on);
+        t.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      dots.forEach(function (d) {
+        d.classList.toggle('is-active', d.getAttribute('data-hero-dot') === target);
+      });
+      panels.forEach(function (p) {
+        var on = p.getAttribute('data-hero-panel') === target;
+        p.hidden = !on;
+        if (on && badgeEl) {
+          badgeEl.textContent = p.getAttribute('data-hero-label') || 'Tabill v1.0 · Smart Restaurant POS';
+        }
+      });
+      if (stepEl) {
+        stepEl.textContent = '0' + (currentIdx + 1) + ' / 0' + order.length;
+      }
+      restartProgress();
+    }
+
+    function scheduleNext() {
+      if (reduced || timer || paused) return;
+      timer = window.setInterval(function () {
+        if (paused) return;
+        currentIdx = (currentIdx + 1) % order.length;
+        showSlide(order[currentIdx]);
+      }, INTERVAL);
+    }
+
+    function stopTimer() {
+      if (timer) {
+        window.clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    tabs.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        showSlide(btn.getAttribute('data-hero-tab'));
+        stopTimer();
+        scheduleNext();
+      });
+      btn.addEventListener('mouseenter', function () {
+        if (window.innerWidth >= 1024) {
+          showSlide(btn.getAttribute('data-hero-tab'));
+        }
+      });
+    });
+
+    root.addEventListener('mouseenter', function () {
+      paused = true;
+      root.classList.add('is-paused');
+    });
+    root.addEventListener('mouseleave', function () {
+      paused = false;
+      root.classList.remove('is-paused');
+    });
+    root.addEventListener('focusin', function () {
+      paused = true;
+      root.classList.add('is-paused');
+    });
+    root.addEventListener('focusout', function () {
+      paused = false;
+      root.classList.remove('is-paused');
+    });
+
+    scheduleNext();
+  })();
+</script>

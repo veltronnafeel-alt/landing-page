@@ -1,0 +1,188 @@
+---
+import { DEMO_REPORTS_SERIES, DEMO_EXPENSES } from '@/data/tabill-demo-data';
+
+const todaySeries = DEMO_REPORTS_SERIES.today;
+const weekSeries = DEMO_REPORTS_SERIES.week;
+const monthSeries = DEMO_REPORTS_SERIES.month;
+const maxToday = Math.max(...todaySeries.bars.map((b) => b.value));
+const maxWeek = Math.max(...weekSeries.bars.map((b) => b.value));
+const maxMonth = Math.max(...monthSeries.bars.map((b) => b.value));
+---
+
+<section
+  class="section ground-surface"
+  id="reports"
+  style="--h: 1;"
+  aria-labelledby="reports-h"
+>
+  <div class="wrap grid" data-tb-slideshow data-slide-interval="3600">
+    <div class="span-5 split-col">
+      <div class="section-head" style="margin-bottom: 10px;">
+        <h2 id="reports-h">
+          Your Restaurant's Numbers, Without the Guesswork.
+        </h2>
+      </div>
+      <p class="measure" style="font-size: 16px; line-height: 1.55;">
+        Understanding your restaurant's operations requires more than knowing
+        the total sales at closing time. Tabill's reporting module provides
+        access to available business and operational records, helping restaurant
+        owners review performance and identify areas that need attention.
+      </p>
+      <ul class="rows tb-row-tabs" role="tablist" aria-label="Reporting scopes" style="margin-top: 8px;">
+        <li>
+          <button type="button" role="tab" aria-selected="true" data-slide-tab="week" class="tb-row-tab is-active">
+            <span class="rows__name">Review available sales reports</span>
+            <span class="tb-row-tab__tag">Last 7 Days</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="today" class="tb-row-tab">
+            <span class="rows__name">Understand order activity</span>
+            <span class="tb-row-tab__tag">Today Hourly</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="expenses" class="tb-row-tab">
+            <span class="rows__name">Review restaurant expense records</span>
+            <span class="tb-row-tab__tag">Spend Ledger</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="month" class="tb-row-tab">
+            <span class="rows__name">Access operational information</span>
+            <span class="tb-row-tab__tag">Monthly Trend</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="summary" class="tb-row-tab">
+            <span class="rows__name">Support informed business decisions</span>
+            <span class="tb-row-tab__tag">P&amp;L Breakdown</span>
+          </button>
+        </li>
+      </ul>
+      <div class="btn-row" style="margin-top: 14px;">
+        <a
+          class="link"
+          href="#app-preview"
+          data-select-module="reports"
+          data-track="module_explore"
+          data-track-module="reports"
+        >
+          Inspect interactive Reports module
+        </a>
+      </div>
+    </div>
+
+    <div class="span-6 start-7">
+      <div
+        class="ui ui-tabill tb-ui-card"
+        role="tabpanel"
+        aria-label="Weekly, daily and monthly sales and expense reporting slideshow"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:14px;color:#0f172a;" data-slide-badge>Weekly Sales Overview</strong>
+            <div style="font-size:12px;color:#475569;">
+              Sales, orders and logged expenses
+            </div>
+          </div>
+          <span class="tb-badge tb-badge--info" data-slide-step>01 / 05</span>
+        </div>
+
+        <div class="tb-hero-progress" style="margin-bottom:12px;" aria-hidden="true">
+          <span class="tb-hero-progress__bar is-running" data-slide-progress></span>
+        </div>
+
+        <div class="tb-slide-stage">
+          <div data-slide-panel="week" data-slide-label="Weekly Sales Overview">
+            <div class="tb-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;">
+              <div class="tb-kpi-card"><span>Weekly Sales</span><strong style="font-size:17px;">₹{weekSeries.totalSales.toLocaleString('en-IN')}</strong></div>
+              <div class="tb-kpi-card"><span>Total Orders</span><strong style="font-size:17px;">{weekSeries.orderCount}</strong></div>
+              <div class="tb-kpi-card"><span>Expenses</span><strong style="font-size:17px;">₹{weekSeries.expenseTotal.toLocaleString('en-IN')}</strong></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:164px;padding-top:14px;border-top:1px solid #eef2f6;">
+              {weekSeries.bars.map((b) => {
+                const h = Math.round((b.value / maxWeek) * 112);
+                return (
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                    <span style="font-size:11px;color:#475569;">₹{Math.round(b.value / 1000)}k</span>
+                    <div style={{ width: '100%', maxWidth: '34px', height: `${h}px`, borderRadius: '6px 6px 2px 2px', background: b.value === maxWeek ? '#c23b00' : 'rgba(194, 59, 0, 0.25)' }} />
+                    <span style="font-size:11px;font-weight:600;color:#1e293b;">{b.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div data-slide-panel="today" data-slide-label="Today's Order Activity" hidden>
+            <div class="tb-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;">
+              <div class="tb-kpi-card"><span>Today's Sales</span><strong style="font-size:17px;">₹{todaySeries.totalSales.toLocaleString('en-IN')}</strong></div>
+              <div class="tb-kpi-card"><span>Orders Today</span><strong style="font-size:17px;">{todaySeries.orderCount}</strong></div>
+              <div class="tb-kpi-card"><span>Today Spend</span><strong style="font-size:17px;">₹{todaySeries.expenseTotal.toLocaleString('en-IN')}</strong></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;height:164px;padding-top:14px;border-top:1px solid #eef2f6;">
+              {todaySeries.bars.map((b) => {
+                const h = Math.round((b.value / maxToday) * 112);
+                return (
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                    <span style="font-size:11px;color:#475569;">₹{(b.value / 1000).toFixed(1)}k</span>
+                    <div style={{ width: '100%', maxWidth: '36px', height: `${h}px`, borderRadius: '6px 6px 2px 2px', background: b.value === maxToday ? '#c23b00' : 'rgba(194, 59, 0, 0.25)' }} />
+                    <span style="font-size:11px;font-weight:600;color:#1e293b;">{b.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div data-slide-panel="expenses" data-slide-label="Logged Expense Records" hidden>
+            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#1e293b;">
+                <span>Recent Operating Expenses</span>
+                <span class="tb-badge tb-badge--busy">₹10,140 Total</span>
+              </div>
+              {DEMO_EXPENSES.map((ex) => (
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #e2e8f0;font-size:12px;color:#0f172a;">
+                  <div>
+                    <strong>{ex.title}</strong>
+                    <div style="font-size:11px;color:#475569;">{ex.date} · {ex.category}</div>
+                  </div>
+                  <strong>₹{ex.amount.toLocaleString('en-IN')}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div data-slide-panel="month" data-slide-label="Monthly Operational Growth" hidden>
+            <div class="tb-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:14px;">
+              <div class="tb-kpi-card"><span>Monthly Sales</span><strong style="font-size:17px;">₹{monthSeries.totalSales.toLocaleString('en-IN')}</strong></div>
+              <div class="tb-kpi-card"><span>Monthly Orders</span><strong style="font-size:17px;">{monthSeries.orderCount.toLocaleString('en-IN')}</strong></div>
+              <div class="tb-kpi-card"><span>Expenses</span><strong style="font-size:17px;">₹{monthSeries.expenseTotal.toLocaleString('en-IN')}</strong></div>
+            </div>
+            <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:end;height:164px;padding-top:14px;border-top:1px solid #eef2f6;">
+              {monthSeries.bars.map((b) => {
+                const h = Math.round((b.value / maxMonth) * 112);
+                return (
+                  <div style="display:flex;flex-direction:column;align-items:center;gap:6px;">
+                    <span style="font-size:11px;color:#475569;">₹{(b.value / 100000).toFixed(2)}L</span>
+                    <div style={{ width: '100%', maxWidth: '48px', height: `${h}px`, borderRadius: '6px 6px 2px 2px', background: b.value === maxMonth ? '#c23b00' : 'rgba(194, 59, 0, 0.25)' }} />
+                    <span style="font-size:11px;font-weight:600;color:#1e293b;">{b.label}</span>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+          <div data-slide-panel="summary" data-slide-label="Decision Summary Breakdown" hidden>
+            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;display:grid;gap:8px;font-size:12.5px;color:#334155;">
+              <div style="font-weight:600;color:#0f172a;margin-bottom:2px;">Operational Breakdown by Record Type</div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;"><span>Dine-in &amp; Counter Sales</span><strong>₹2,64,800</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;"><span>Takeaway Orders</span><strong>₹96,450</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid #e2e8f0;"><span>Logged Kitchen Purchases</span><strong style="color:#b83800;">₹48,300</strong></div>
+              <div style="display:flex;justify-content:space-between;padding:6px 0;"><span>Average Daily Order Value</span><strong>₹429</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,86 @@
+---
+import SEOHead, { type SEOHeadProps } from '@/components/seo/SEOHead.astro';
+import StructuredData from '@/components/seo/StructuredData.astro';
+import '@/styles/tokens.css';
+import '@/styles/tabill.css';
+
+interface Props extends SEOHeadProps {}
+
+const props = Astro.props;
+---
+
+<!doctype html>
+<html
+  lang="en-IN"
+  data-type="software"
+  data-tone="dark"
+  data-radius="soft"
+  data-ground="sand"
+  data-buttons="solid"
+  data-motion
+>
+  <head>
+    <SEOHead {...props} />
+    <StructuredData />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400..500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <link rel="stylesheet" href="/assets/diagrams/diagram.css" />
+    <script is:inline>
+      document.documentElement.classList.add('m-enter');
+      setTimeout(function () {
+        document.documentElement.classList.add('m-enter-done');
+      }, 700);
+      document.documentElement.classList.add('mo-js');
+      setTimeout(function () {
+        document.documentElement.classList.add('mo-safe');
+      }, 2500);
+    </script>
+    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
+    <link rel="modulepreload" href="/assets/moments/moments.js" />
+    <link rel="modulepreload" href="/assets/moments/lib.js" />
+    <link rel="modulepreload" href="/assets/moments/word-highlight/moment.js" />
+    <link rel="modulepreload" href="/assets/moments/iris-opens/moment.js" />
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '@/scripts/lenis-scroll';
+    </script>
+    <script type="module" src="/assets/system.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/layout/layout.js"></script>
+    <script type="module" src="/assets/diagrams/mount.js"></script>
+    <script is:inline>
+      window.veltronTrack =
+        window.veltronTrack ||
+        function (eventName, params) {
+          var payload = Object.assign({ event: eventName }, params || {});
+          if (Array.isArray(window.dataLayer)) {
+            window.dataLayer.push(payload);
+          }
+          document.dispatchEvent(
+            new CustomEvent('veltron:analytics', { detail: payload }),
+          );
+        };
+      document.addEventListener('click', function (e) {
+        var el = e.target && e.target.closest ? e.target.closest('[data-track]') : null;
+        if (!el) return;
+        var ev = el.getAttribute('data-track');
+        var mod = el.getAttribute('data-track-module');
+        if (ev) {
+          window.veltronTrack(ev, mod ? { module: mod } : {});
+        }
+      });
+    </script>
+  </body>
+</html>

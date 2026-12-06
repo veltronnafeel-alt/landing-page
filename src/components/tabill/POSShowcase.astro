@@ -1,0 +1,222 @@
+---
+const sampleDishes = [
+  { id: 's1', name: 'Ghee Roast Masala Dosa', price: 160 },
+  { id: 's2', name: 'Paneer Tikka Platter', price: 290 },
+  { id: 's3', name: 'Chettinad Pepper Chicken', price: 340 },
+  { id: 's4', name: 'Madras Filter Coffee', price: 60 },
+];
+---
+
+<section
+  class="section ground-surface"
+  id="pos-billing"
+  style="--h: 1;"
+  aria-labelledby="pos-h"
+>
+  <div class="wrap grid" data-tb-slideshow data-slide-interval="3600">
+    <div class="span-5 split-col">
+      <div class="section-head" style="margin-bottom: 12px;">
+        <h2 id="pos-h">
+          Restaurant POS Software Built for the Busy Counter.
+        </h2>
+        <p class="t-lead" style="margin-top: 8px;">
+          Keep orders organized, even during the lunch rush.
+        </p>
+      </div>
+      <p class="measure" style="font-size: 16px; line-height: 1.55;">
+        Whether you're serving a dining table or preparing a takeaway order,
+        Tabill gives your team a dedicated point-of-sale workspace for managing
+        orders and billing. Keep menu selections, quantities and transaction
+        details organized without relying entirely on handwritten records.
+      </p>
+      <ul class="rows tb-row-tabs" role="tablist" aria-label="Counter POS capabilities" style="margin-top: 8px;">
+        <li>
+          <button type="button" role="tab" aria-selected="true" data-slide-tab="entry" class="tb-row-tab is-active">
+            <span class="rows__name">Restaurant order entry</span>
+            <span class="tb-row-tab__tag">Dine-in · T-04</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="selection" class="tb-row-tab">
+            <span class="rows__name">Menu item selection</span>
+            <span class="tb-row-tab__tag">Quick Pick</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="billing" class="tb-row-tab">
+            <span class="rows__name">Billing workflows</span>
+            <span class="tb-row-tab__tag">Instant ₹ Bill</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="orders" class="tb-row-tab">
+            <span class="rows__name">Order management</span>
+            <span class="tb-row-tab__tag">Qty &amp; Edit</span>
+          </button>
+        </li>
+        <li>
+          <button type="button" role="tab" aria-selected="false" data-slide-tab="takeaway" class="tb-row-tab">
+            <span class="rows__name">Dining and takeaway use cases where supported</span>
+            <span class="tb-row-tab__tag">Dual Mode</span>
+          </button>
+        </li>
+      </ul>
+      <div class="btn-row" style="margin-top: 16px;">
+        <a
+          class="link"
+          href="#app-preview"
+          data-select-module="pos"
+          data-track="module_explore"
+          data-track-module="pos"
+        >
+          Open interactive POS module
+        </a>
+      </div>
+    </div>
+
+    <div class="span-6 start-7">
+      <div
+        class="ui ui-tabill tb-ui-card"
+        data-tb-pos-showcase
+        role="region"
+        aria-label="Counter POS menu and order cart preview"
+      >
+        <div
+          style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid #e2e8f0;margin-bottom:8px;"
+        >
+          <div>
+            <strong style="font-size:15px;color:#0f172a;">Counter POS · Billing Flow</strong>
+            <div style="font-size:12px;color:#475569;" data-slide-badge>
+              Click items to adjust the order subtotal
+            </div>
+          </div>
+          <span class="tb-badge tb-badge--busy" data-slide-step>01 / 05</span>
+        </div>
+
+        <div class="tb-hero-progress" style="margin-bottom:12px;" aria-hidden="true">
+          <span class="tb-hero-progress__bar is-running" data-slide-progress></span>
+        </div>
+
+        <div style="display:none;" aria-hidden="true">
+          <div data-slide-panel="entry" data-slide-label="Order Entry · Table T-04 active"></div>
+          <div data-slide-panel="selection" data-slide-label="Menu Selection · Tap any item below to add" hidden></div>
+          <div data-slide-panel="billing" data-slide-label="Billing Workflow · Real-time ₹ subtotal" hidden></div>
+          <div data-slide-panel="orders" data-slide-label="Order Management · Adjust item quantities" hidden></div>
+          <div data-slide-panel="takeaway" data-slide-label="Dine-in & Takeaway · Connected counter queue" hidden></div>
+        </div>
+
+        <div class="tb-pos-items" style="margin-bottom: 16px;">
+          {sampleDishes.map((dish) => (
+            <button
+              type="button"
+              class="tb-pos-item-btn"
+              data-pos-add={dish.id}
+              data-pos-name={dish.name}
+              data-pos-price={dish.price}
+            >
+              <strong>{dish.name}</strong>
+              <span>₹{dish.price} · + Add</span>
+            </button>
+          ))}
+        </div>
+
+        <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;">
+          <div style="font-size:12px;font-weight:600;color:#1e293b;margin-bottom:8px;">
+            Active Order Cart
+          </div>
+          <div data-pos-cart-list></div>
+          <div
+            style="display:flex;justify-content:space-between;align-items:center;border-top:1px solid #e2e8f0;padding-top:10px;margin-top:8px;font-weight:700;"
+          >
+            <span>Order Subtotal</span>
+            <span style="color:#b83800;font-size:16px;" data-pos-subtotal>₹450</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var root = document.querySelector('[data-tb-pos-showcase]');
+    if (!root) return;
+    var state = {
+      s1: { name: 'Ghee Roast Masala Dosa', price: 160, qty: 1 },
+      s2: { name: 'Paneer Tikka Platter', price: 290, qty: 1 },
+      s3: { name: 'Chettinad Pepper Chicken', price: 340, qty: 0 },
+      s4: { name: 'Madras Filter Coffee', price: 60, qty: 0 },
+    };
+    var listEl = root.querySelector('[data-pos-cart-list]');
+    var subEl = root.querySelector('[data-pos-subtotal]');
+
+    function render() {
+      var html = '';
+      var total = 0;
+      Object.keys(state).forEach(function (k) {
+        var item = state[k];
+        if (item.qty <= 0) return;
+        total += item.price * item.qty;
+        html +=
+          '<div class="tb-cart-row">' +
+          '<span style="font-size:13px;font-weight:500;color:#0f172a;">' +
+          item.name +
+          '</span>' +
+          '<span class="tb-qty-ctrl">' +
+          '<button type="button" class="tb-qty-btn" data-dec="' +
+          k +
+          '" aria-label="Remove one ' +
+          item.name +
+          '">−</button>' +
+          '<span style="min-width:16px;text-align:center;font-weight:600;color:#0f172a;">' +
+          item.qty +
+          '</span>' +
+          '<button type="button" class="tb-qty-btn" data-inc="' +
+          k +
+          '" aria-label="Add one ' +
+          item.name +
+          '">+</button>' +
+          '</span></div>';
+      });
+      if (!html) {
+        html = '<div style="font-size:13px;color:#475569;padding:6px 0;">Select items above to build an order.</div>';
+      }
+      listEl.innerHTML = html;
+      subEl.textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    root.addEventListener('click', function (e) {
+      var target = e.target;
+      if (!target || !target.closest) return;
+      var addBtn = target.closest('[data-pos-add]');
+      if (addBtn) {
+        var id = addBtn.getAttribute('data-pos-add');
+        if (state[id]) {
+          state[id].qty += 1;
+          render();
+          window.veltronTrack && window.veltronTrack('pos_demo_interaction', { section: 'pos_showcase', item: id });
+        }
+        return;
+      }
+      var inc = target.closest('[data-inc]');
+      if (inc) {
+        var idInc = inc.getAttribute('data-inc');
+        if (state[idInc]) {
+          state[idInc].qty += 1;
+          render();
+        }
+        return;
+      }
+      var dec = target.closest('[data-dec]');
+      if (dec) {
+        var idDec = dec.getAttribute('data-dec');
+        if (state[idDec]) {
+          state[idDec].qty = Math.max(0, state[idDec].qty - 1);
+          render();
+        }
+      }
+    });
+
+    render();
+  })();
+</script>

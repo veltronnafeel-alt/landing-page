@@ -1,0 +1,231 @@
+---
+import {
+  DEMO_INVENTORY,
+  DEMO_RECIPES,
+  DEMO_WASTAGE,
+  DEMO_EXPENSES,
+} from '@/data/tabill-demo-data';
+const featuredRecipe = DEMO_RECIPES[0];
+const secondRecipe = DEMO_RECIPES[1];
+---
+
+<section
+  class="section ground-surface"
+  id="inventory-costs"
+  style="--h: 1;"
+  aria-labelledby="inventory-h"
+>
+  <div class="wrap grid" data-tb-slideshow data-slide-interval="3400">
+    <div class="span-5 split-col">
+      <div class="section-head" style="margin-bottom: 10px;">
+        <h2 id="inventory-h">
+          Know What's in Your Kitchen. <span class="muted">Understand What It Costs.</span>
+        </h2>
+      </div>
+      <p class="measure" style="font-size: 16px; line-height: 1.55;">
+        Ingredients, food wastage and operating expenses directly affect
+        restaurant profitability. Tabill's restaurant inventory software modules
+        help you maintain organized stock, recipe and expense records to
+        support more informed business decisions.
+      </p>
+
+      <div class="tb-inv-grid" role="tablist" aria-label="Inventory and cost tracking features" style="margin-top: 8px;">
+        <button
+          type="button"
+          role="tab"
+          aria-selected="true"
+          data-slide-tab="inventory"
+          class="tb-inv-card tb-slide-card is-active"
+        >
+          <div class="tb-inv-card__head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3z"/></svg>
+            <h3 style="color: var(--p-ink);">Restaurant Inventory Software</h3>
+          </div>
+          <p class="muted" style="font-size: 16px; line-height: 1.4; margin-top: 6px;">
+            Maintain ingredient quantities and stock records across kitchen storage.
+          </p>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-slide-tab="recipes"
+          class="tb-inv-card tb-slide-card"
+        >
+          <div class="tb-inv-card__head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            <h3 style="color: var(--p-ink);">Recipe Management and BOM</h3>
+          </div>
+          <p class="muted" style="font-size: 16px; line-height: 1.4; margin-top: 6px;">
+            Organize ingredient requirements per menu item with BOM records.
+          </p>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-slide-tab="wastage"
+          class="tb-inv-card tb-slide-card"
+        >
+          <div class="tb-inv-card__head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+            <h3 style="color: var(--p-ink);">Food Wastage Tracking</h3>
+          </div>
+          <p class="muted" style="font-size: 16px; line-height: 1.4; margin-top: 6px;">
+            Record wasted ingredients and food items for regular kitchen review.
+          </p>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected="false"
+          data-slide-tab="expenses"
+          class="tb-inv-card tb-slide-card"
+        >
+          <div class="tb-inv-card__head">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20h16M7 20V11M12 20V6M17 20v-7"/></svg>
+            <h3 style="color: var(--p-ink);">Restaurant Expense Management</h3>
+          </div>
+          <p class="muted" style="font-size: 16px; line-height: 1.4; margin-top: 6px;">
+            Maintain operating expense records and track where spending occurs.
+          </p>
+        </button>
+      </div>
+
+      <div class="btn-row" style="margin-top: 12px;">
+        <a
+          class="link"
+          href="#app-preview"
+          data-select-module="inventory"
+          data-track="module_explore"
+          data-track-module="inventory"
+        >
+          Open Inventory &amp; Recipes (BOM)
+        </a>
+      </div>
+    </div>
+
+    <div class="span-6 start-7">
+      <div
+        class="ui ui-tabill tb-ui-card"
+        role="tabpanel"
+        aria-label="Ingredient inventory ledger, recipe bill of materials, food wastage and expenses slideshow"
+      >
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div>
+            <strong style="font-size:14px;color:#0f172a;" data-slide-badge>Ingredient Stock Ledger</strong>
+            <div style="font-size:12px;color:#475569;">Kitchen Inventory &amp; Cost Control</div>
+          </div>
+          <span class="tb-badge tb-badge--info" data-slide-step>01 / 04</span>
+        </div>
+
+        <div class="tb-hero-progress" style="margin-bottom:12px;" aria-hidden="true">
+          <span class="tb-hero-progress__bar is-running" data-slide-progress></span>
+        </div>
+
+        <div class="tb-slide-stage">
+          <div data-slide-panel="inventory" data-slide-label="Ingredient Stock Ledger">
+            <div class="tb-table-scroll" style="margin-bottom: 12px;">
+              <table class="tb-data-table" style={{ minWidth: '0' }}>
+                <thead>
+                  <tr>
+                    <th>Ingredient</th>
+                    <th>On Hand</th>
+                    <th>Storage</th>
+                    <th>State</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {DEMO_INVENTORY.slice(0, 4).map((inv) => (
+                    <tr>
+                      <td>{inv.name}</td>
+                      <td>{inv.qty} {inv.unit}</td>
+                      <td>{inv.storage}</td>
+                      <td>
+                        <span
+                          class={`tb-badge ${
+                            inv.status === 'Stocked' ? 'tb-badge--ok' : 'tb-badge--warn'
+                          }`}
+                        >
+                          {inv.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <div style="background-color:#fffaf5;border:1px solid rgba(194,59,0,0.22);border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;color:#b83800;">Linked BOM: {featuredRecipe.dishName}</strong>
+                <span style="font-size:11px;color:#475569;">{featuredRecipe.portionYield}</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-slide-panel="recipes" data-slide-label="Recipe Management & BOM Breakdown" hidden>
+            <div style="background-color:#fffaf5;border:1px solid rgba(194,59,0,0.22);border-radius:10px;padding:12px;margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <strong style="font-size:13px;color:#b83800;">
+                  BOM #01: {featuredRecipe.dishName}
+                </strong>
+                <span style="font-size:11px;color:#475569;">{featuredRecipe.portionYield}</span>
+              </div>
+              {featuredRecipe.ingredients.map((ing) => (
+                <div style="display:flex;justify-content:space-between;padding:5px 0;border-top:1px solid #f1e6dc;font-size:12px;color:#0f172a;">
+                  <span>{ing.name}</span>
+                  <strong>{ing.qty} · ₹{ing.unitCost}</strong>
+                </div>
+              ))}
+            </div>
+            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong style="font-size:12.5px;color:#0f172a;">BOM #02: {secondRecipe.dishName}</strong>
+                <span style="font-size:11px;color:#475569;">{secondRecipe.portionYield}</span>
+              </div>
+            </div>
+          </div>
+
+          <div data-slide-panel="wastage" data-slide-label="Food Wastage Audit Log" hidden>
+            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#1e293b;">
+                <span>Logged Ingredient &amp; Dish Wastage</span>
+                <span class="tb-badge tb-badge--warn">{DEMO_WASTAGE.length} Entries</span>
+              </div>
+              {DEMO_WASTAGE.map((w) => (
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #e2e8f0;font-size:12px;color:#0f172a;">
+                  <div>
+                    <strong>{w.item}</strong>
+                    <div style="font-size:11px;color:#475569;">{w.date} · {w.reason}</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <strong>{w.qty}</strong>
+                    <div style="font-size:11px;color:#b83800;">Est. ₹{w.estimatedLoss}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div data-slide-panel="expenses" data-slide-label="Restaurant Operating Expense Records" hidden>
+            <div style="background-color:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:12px;display:grid;gap:8px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:600;color:#1e293b;">
+                <span>Daily Procurement &amp; Utility Spend</span>
+                <span class="tb-badge tb-badge--busy">₹10,140 Logged</span>
+              </div>
+              {DEMO_EXPENSES.map((ex) => (
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #e2e8f0;font-size:12px;color:#0f172a;">
+                  <div>
+                    <strong>{ex.title}</strong>
+                    <div style="font-size:11px;color:#475569;">{ex.date} · {ex.category}</div>
+                  </div>
+                  <strong>₹{ex.amount.toLocaleString('en-IN')}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

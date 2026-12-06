@@ -1,0 +1,46 @@
+---
+export interface SEOHeadProps {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogTitle?: string;
+  ogDescription?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Restaurant Billing Software & POS | Tabill by Veltron',
+  description = 'Manage restaurant billing, POS, kitchen orders, inventory, tables and reservations with Tabill by Veltron. Request a personalized demo.',
+  canonical = 'https://veltron.in/products/restaurant-management',
+  ogTitle = 'Tabill — Restaurant Billing & POS Software',
+  ogDescription = 'Manage restaurant billing, kitchen operations, inventory and reservations with Tabill by Veltron.',
+  ogImage = 'https://veltron.in/images/tabill/tabill-share.png',
+} = Astro.props;
+---
+
+<meta charset="utf-8" />
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1, viewport-fit=cover"
+/>
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href={canonical} />
+<meta name="site-kind" content="software" />
+<meta name="page-type" content="software" />
+<meta name="theme-color" content="#080808" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content={ogTitle} />
+<meta property="og:description" content={ogDescription} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:locale" content="en_IN" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={ogTitle} />
+<meta name="twitter:description" content={ogDescription} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />

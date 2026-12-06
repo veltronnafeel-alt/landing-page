@@ -1,0 +1,55 @@
+---
+import { TABILL_MODULES } from '@/data/tabill-modules';
+
+const productionUrl = 'https://veltron.in/products/restaurant-management';
+
+const organizationSchema = {
+  '@type': 'Organization',
+  '@id': 'https://veltron.in/#organization',
+  name: 'Veltron Sysmatic Solution Pvt. Ltd.',
+  url: 'https://veltron.in/',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chennai',
+    addressRegion: 'Tamil Nadu',
+    addressCountry: 'IN',
+  },
+};
+
+const softwareSchema = {
+  '@type': 'SoftwareApplication',
+  '@id': `${productionUrl}#software`,
+  name: 'Tabill',
+  alternateName: 'Tabill — Smart Restaurant POS',
+  url: productionUrl,
+  applicationCategory: 'BusinessApplication',
+  softwareVersion: '1.0',
+  description:
+    'Restaurant billing software and connected restaurant management system by Veltron covering POS billing, kitchen order management, dining tables, inventory, recipes, wastage, expenses, reservations and reporting.',
+  publisher: { '@id': 'https://veltron.in/#organization' },
+  featureList: TABILL_MODULES.map((m) => m.label),
+};
+
+const webPageSchema = {
+  '@type': 'WebPage',
+  '@id': `${productionUrl}#webpage`,
+  url: productionUrl,
+  name: 'Restaurant Billing Software & POS | Tabill by Veltron',
+  description:
+    'Manage restaurant billing, POS, kitchen orders, inventory, tables and reservations with Tabill by Veltron. Request a personalized demo.',
+  inLanguage: 'en-IN',
+  isPartOf: {
+    '@type': 'WebSite',
+    name: 'Veltron',
+    url: 'https://veltron.in/',
+  },
+  about: { '@id': `${productionUrl}#software` },
+};
+
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [organizationSchema, softwareSchema, webPageSchema],
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(graph)} />

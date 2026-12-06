@@ -1,0 +1,57 @@
+/* Veltron Marketing Tokens (from start.mjs brand + Tabill light application identity) */
+:root {
+  --p-bg: #080808;
+  --p-surface: #18181b;
+  --p-elevated: #242426;
+  --p-ink: #f4f4f5;
+  /* Lifted secondary ink for >= 7.4:1 contrast across #080808, #18181B, and #242426 */
+  --p-muted: #c8c8d0;
+  --p-accent: #ff4800;
+  --p-accent-soft: #ff6265;
+  --p-accent-ink: #080808;
+  --p-action: #ff4800;
+  --p-action-ink: #080808;
+  --p-inv-bg: #f4f4f5;
+  --p-inv-surface: #e1e1e2;
+  --p-inv-ink: #080808;
+  --p-inv-muted: #555556;
+  --p-inv-accent: #ff4800;
+  --p-inv-accent-ink: #080808;
+  --p-inv-action: #ff4800;
+  --p-inv-action-ink: #080808;
+
+  --font-display: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-text: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.04em;
+
+  /* Standalone page has no nav bar; host Veltron wrapper can override --nav */
+  --nav: 0px;
+  --container: 1280px;
+  /* Single consistent H3 size across all subsections */
+  --t-h3: clamp(19px, 0.2vw + 18.2px, 21px);
+
+  /* Embedded Tabill Light Application Theme */
+  --tb-bg: #ffffff;
+  --tb-sidebar: #fcfcfd;
+  --tb-user-card: #fffaf5;
+  --tb-surface: #f8fafc;
+  --tb-surface-alt: #f1f5f9;
+  --tb-border: #e2e8f0;
+  --tb-border-soft: #eef2f6;
+  --tb-ink: #0f172a;
+  --tb-ink-secondary: #1e293b;
+  --tb-muted: #475569;
+  --tb-label: #475569;
+  --tb-orange: #b83800;
+  --tb-orange-solid: #c23b00;
+  --tb-orange-tint: #fff3eb;
+  --tb-green: #15803d;
+  --tb-green-bg: #ecfdf5;
+  --tb-amber: #92400e;
+  --tb-amber-bg: #fffbeb;
+  --tb-blue: #1e40af;
+  --tb-blue-bg: #eff6ff;
+}
