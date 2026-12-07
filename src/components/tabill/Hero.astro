@@ -1,5 +1,6 @@
 ---
 import { TABILL_MODULES } from '@/data/tabill-modules';
+import VeltronHeader from './VeltronHeader.astro';
 ---
 
 <section
@@ -10,6 +11,7 @@ import { TABILL_MODULES } from '@/data/tabill-modules';
 >
   <a class="skip-link" href="#app-preview">Skip to content</a>
   <div class="wrap">
+    <VeltronHeader />
     <div class="hero-text grid hero-split">
       <div class="hero__text hero-copy span-5">
         <p class="tb-kicker">
@@ -290,15 +292,30 @@ import { TABILL_MODULES } from '@/data/tabill-modules';
     var order = tabs.map(function (t) { return t.getAttribute('data-hero-tab'); });
     var currentIdx = 0;
     var paused = false;
+    var inView = true;
     var timer = null;
+    var hoverTimer = null;
+    var progressAnim = null;
     var INTERVAL = 3400;
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+    function syncProgressState() {
+      if (!progressAnim) return;
+      if (paused || !inView || reduced) {
+        progressAnim.pause();
+      } else {
+        progressAnim.play();
+      }
+    }
+
     function restartProgress() {
-      if (!progressEl || reduced) return;
-      progressEl.classList.remove('is-running');
-      void progressEl.offsetWidth;
-      progressEl.classList.add('is-running');
+      if (!progressEl || reduced || typeof progressEl.animate !== 'function') return;
+      if (progressAnim) progressAnim.cancel();
+      progressAnim = progressEl.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: INTERVAL, fill: 'forwards', easing: 'linear' }
+      );
+      if (paused || !inView) progressAnim.pause();
     }
 
     function showSlide(target) {
@@ -326,9 +343,9 @@ import { TABILL_MODULES } from '@/data/tabill-modules';
     }
 
     function scheduleNext() {
-      if (reduced || timer || paused) return;
+      if (reduced || timer || paused || !inView) return;
       timer = window.setInterval(function () {
-        if (paused) return;
+        if (paused || !inView) return;
         currentIdx = (currentIdx + 1) % order.length;
         showSlide(order[currentIdx]);
       }, INTERVAL);
@@ -341,15 +358,48 @@ import { TABILL_MODULES } from '@/data/tabill-modules';
       }
     }
 
+    if (typeof IntersectionObserver === 'function') {
+      var io = new IntersectionObserver(
+        function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            inView = entries[i].isIntersecting;
+            root.classList.toggle('is-paused', paused || !inView);
+            syncProgressState();
+            if (inView) {
+              scheduleNext();
+            } else {
+              stopTimer();
+            }
+          }
+        },
+        { threshold: 0.15 }
+      );
+      io.observe(root);
+    }
+
     tabs.forEach(function (btn) {
+      var target = btn.getAttribute('data-hero-tab');
       btn.addEventListener('click', function () {
-        showSlide(btn.getAttribute('data-hero-tab'));
+        if (hoverTimer) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = null;
+        }
+        showSlide(target);
         stopTimer();
         scheduleNext();
       });
       btn.addEventListener('mouseenter', function () {
         if (window.innerWidth >= 1024) {
-          showSlide(btn.getAttribute('data-hero-tab'));
+          if (hoverTimer) window.clearTimeout(hoverTimer);
+          hoverTimer = window.setTimeout(function () {
+            showSlide(target);
+          }, 32);
+        }
+      });
+      btn.addEventListener('mouseleave', function () {
+        if (hoverTimer) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = null;
         }
       });
     });
@@ -357,20 +407,31 @@ import { TABILL_MODULES } from '@/data/tabill-modules';
     root.addEventListener('mouseenter', function () {
       paused = true;
       root.classList.add('is-paused');
+      syncProgressState();
+      stopTimer();
     });
     root.addEventListener('mouseleave', function () {
       paused = false;
       root.classList.remove('is-paused');
+      syncProgressState();
+      scheduleNext();
     });
     root.addEventListener('focusin', function () {
       paused = true;
       root.classList.add('is-paused');
+      syncProgressState();
+      stopTimer();
     });
-    root.addEventListener('focusout', function () {
-      paused = false;
-      root.classList.remove('is-paused');
+    root.addEventListener('focusout', function (e) {
+      if (!root.contains(e.relatedTarget)) {
+        paused = false;
+        root.classList.remove('is-paused');
+        syncProgressState();
+        scheduleNext();
+      }
     });
 
+    restartProgress();
     scheduleNext();
   })();
 </script>

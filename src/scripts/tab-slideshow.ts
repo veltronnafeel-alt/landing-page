@@ -20,13 +20,28 @@ export function initTabSlideshows(): void {
     const intervalMs = Number(root.getAttribute('data-slide-interval') || '3400');
     let currentIdx = 0;
     let paused = false;
+    let inView = false;
     let timer: number | null = null;
+    let hoverTimer: number | null = null;
+    let progressAnim: Animation | null = null;
+
+    const syncProgress = () => {
+      if (!progressAnim) return;
+      if (paused || !inView || reduced) {
+        progressAnim.pause();
+      } else {
+        progressAnim.play();
+      }
+    };
 
     const restartProgress = () => {
-      if (!progressEl || reduced) return;
-      progressEl.classList.remove('is-running');
-      void progressEl.offsetWidth;
-      progressEl.classList.add('is-running');
+      if (!progressEl || reduced || typeof progressEl.animate !== 'function') return;
+      progressAnim?.cancel();
+      progressAnim = progressEl.animate(
+        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+        { duration: intervalMs, fill: 'forwards', easing: 'linear' },
+      );
+      if (paused || !inView) progressAnim.pause();
     };
 
     const show = (target: string) => {
@@ -65,24 +80,58 @@ export function initTabSlideshows(): void {
     };
 
     const startTimer = () => {
-      if (reduced || paused || timer !== null || order.length < 2) return;
+      if (reduced || paused || !inView || timer !== null || order.length < 2) return;
       timer = window.setInterval(() => {
-        if (paused) return;
+        if (paused || !inView) return;
         currentIdx = (currentIdx + 1) % order.length;
         show(order[currentIdx]);
       }, intervalMs);
     };
 
+    if (typeof IntersectionObserver === 'function') {
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            inView = entry.isIntersecting;
+            root.classList.toggle('is-paused', paused || !inView);
+            syncProgress();
+            if (inView) {
+              startTimer();
+            } else {
+              stopTimer();
+            }
+          }
+        },
+        { threshold: 0.2 },
+      );
+      io.observe(root);
+    } else {
+      inView = true;
+    }
+
     for (const tab of tabs) {
       const target = tab.getAttribute('data-slide-tab') || '';
       tab.addEventListener('click', () => {
+        if (hoverTimer !== null) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = null;
+        }
         show(target);
         stopTimer();
         startTimer();
       });
       tab.addEventListener('mouseenter', () => {
         if (window.innerWidth >= 1024) {
-          show(target);
+          if (hoverTimer !== null) window.clearTimeout(hoverTimer);
+          hoverTimer = window.setTimeout(() => {
+            show(target);
+          }, 32);
+        }
+      });
+      tab.addEventListener('mouseleave', () => {
+        if (hoverTimer !== null) {
+          window.clearTimeout(hoverTimer);
+          hoverTimer = null;
         }
       });
     }
@@ -102,20 +151,26 @@ export function initTabSlideshows(): void {
     root.addEventListener('mouseenter', () => {
       paused = true;
       root.classList.add('is-paused');
+      syncProgress();
+      stopTimer();
     });
     root.addEventListener('mouseleave', () => {
       paused = false;
       root.classList.remove('is-paused');
+      syncProgress();
       startTimer();
     });
     root.addEventListener('focusin', () => {
       paused = true;
       root.classList.add('is-paused');
+      syncProgress();
+      stopTimer();
     });
     root.addEventListener('focusout', (e) => {
       if (!root.contains(e.relatedTarget as Node | null)) {
         paused = false;
         root.classList.remove('is-paused');
+        syncProgress();
         startTimer();
       }
     });

@@ -29,8 +29,13 @@ const SLIDE_INTERVAL_MS = 3400;
 export default function ModuleSpotlight() {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [inView, setInView] = useState(false);
   const [reducedMotion, setReducedMotion] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLSpanElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const progressAnimRef = useRef<Animation | null>(null);
+  const hoverTimerRef = useRef<number | null>(null);
 
   // Interactive states inside right-hand preview panel
   const [dashScope, setDashScope] = useState<'today' | 'week'>('today');
@@ -58,27 +63,84 @@ export default function ModuleSpotlight() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
     setReducedMotion(window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (typeof IntersectionObserver !== 'function' || !rootRef.current) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          setInView(entry.isIntersecting);
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(rootRef.current);
+    return () => io.disconnect();
   }, []);
 
   useEffect(() => {
-    if (paused || reducedMotion) return;
+    if (!inView || paused || reducedMotion) return;
     const id = window.setInterval(() => {
       setActiveIndex((prev) => (prev + 1) % TABILL_MODULES.length);
     }, SLIDE_INTERVAL_MS);
     return () => window.clearInterval(id);
-  }, [paused, reducedMotion]);
+  }, [inView, paused, reducedMotion]);
+
+  useEffect(() => {
+    return () => {
+      if (hoverTimerRef.current !== null) window.clearTimeout(hoverTimerRef.current);
+      progressAnimRef.current?.cancel();
+    };
+  }, []);
 
   useEffect(() => {
     const el = progressRef.current;
-    if (!el || reducedMotion) return;
-    el.classList.remove('is-running');
-    void el.offsetWidth;
-    el.classList.add('is-running');
+    if (!el || reducedMotion || typeof el.animate !== 'function') return;
+    progressAnimRef.current?.cancel();
+    const anim = el.animate(
+      [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }],
+      { duration: SLIDE_INTERVAL_MS, fill: 'forwards', easing: 'linear' },
+    );
+    if (paused || !inView) anim.pause();
+    progressAnimRef.current = anim;
+
+    const bodyEl = bodyRef.current;
+    if (bodyEl && typeof bodyEl.animate === 'function') {
+      bodyEl.animate([{ opacity: 0.72 }, { opacity: 1 }], {
+        duration: 130,
+        easing: 'ease-out',
+      });
+    }
   }, [activeIndex, reducedMotion]);
 
+  useEffect(() => {
+    const anim = progressAnimRef.current;
+    if (!anim || reducedMotion) return;
+    if (paused || !inView) {
+      anim.pause();
+    } else {
+      anim.play();
+    }
+  }, [paused, inView, reducedMotion]);
+
+  const cancelHoverTimer = () => {
+    if (hoverTimerRef.current !== null) {
+      window.clearTimeout(hoverTimerRef.current);
+      hoverTimerRef.current = null;
+    }
+  };
+
   const selectById = (modId: TabillModuleId) => {
+    cancelHoverTimer();
     const idx = TABILL_MODULES.findIndex((m) => m.id === modId);
     if (idx >= 0) setActiveIndex(idx);
+  };
+
+  const scheduleHoverSelect = (modId: TabillModuleId) => {
+    if (typeof window === 'undefined' || window.innerWidth < 1024) return;
+    cancelHoverTimer();
+    hoverTimerRef.current = window.setTimeout(() => {
+      const idx = TABILL_MODULES.findIndex((m) => m.id === modId);
+      if (idx >= 0) setActiveIndex(idx);
+    }, 32);
   };
 
   const cycleTable = (id: string) => {
@@ -655,6 +717,7 @@ export default function ModuleSpotlight() {
 
   return (
     <div
+      ref={rootRef}
       className="grid"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -698,7 +761,8 @@ export default function ModuleSpotlight() {
                           aria-selected={isActive}
                           className={`tb-mod-tab ${isActive ? 'is-active' : ''}`}
                           onClick={() => selectById(mod.id)}
-                          onMouseEnter={() => selectById(mod.id)}
+                          onMouseEnter={() => scheduleHoverSelect(mod.id)}
+                          onMouseLeave={cancelHoverTimer}
                         >
                           <span className="tb-mod-link__title">{mod.label}</span>
                           <span className="tb-mod-tab__right">
@@ -722,7 +786,7 @@ export default function ModuleSpotlight() {
 
       <div className="span-6 start-7">
         <div
-          className={`ui ui-tabill tb-ui-card tb-mod-spotlight ${paused ? 'is-paused' : ''}`}
+          className={`ui ui-tabill tb-ui-card tb-mod-spotlight ${paused || !inView ? 'is-paused' : ''}`}
           role="tabpanel"
           aria-live="polite"
           aria-label={`${activeMod.label} module interactive preview`}
@@ -746,10 +810,10 @@ export default function ModuleSpotlight() {
           </div>
 
           <div className="tb-hero-progress" aria-hidden="true">
-            <span ref={progressRef} className="tb-hero-progress__bar is-running" />
+            <span ref={progressRef} className="tb-hero-progress__bar" />
           </div>
 
-          <div className="tb-mod-spotlight__body" key={activeMod.id}>
+          <div ref={bodyRef} className="tb-mod-spotlight__body">
             <div className="tb-mod-spotlight__desc">
               <p style={{ margin: 0, fontSize: 13.5, color: '#1e293b', lineHeight: 1.45 }}>
                 {activeMod.shortDesc}

@@ -77,13 +77,50 @@ const faqs = [
       </div>
     </div>
 
-    <dl class="tb-faq-grid">
-      {faqs.map((item) => (
+    <dl class="tb-faq-grid" data-tb-faq>
+      {faqs.map((item, idx) => (
         <div class="tb-faq-entry">
-          <dt>{item.q}</dt>
-          <dd>{item.a}</dd>
+          <dt>
+            <button
+              type="button"
+              class="tb-faq-q"
+              aria-expanded="false"
+              aria-controls={`tb-faq-answer-${idx}`}
+            >
+              <span class="tb-faq-q__text">{item.q}</span>
+              <span class="tb-faq-q__icon" aria-hidden="true">+</span>
+            </button>
+          </dt>
+          <dd id={`tb-faq-answer-${idx}`} class="tb-faq-a" hidden>
+            {item.a}
+          </dd>
         </div>
       ))}
     </dl>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var faqRoot = document.querySelector('[data-tb-faq]');
+    if (!faqRoot) return;
+    faqRoot.addEventListener('click', function (event) {
+      var target = event.target instanceof Element ? event.target.closest('.tb-faq-q') : null;
+      if (!target) return;
+      var panelId = target.getAttribute('aria-controls');
+      if (!panelId) return;
+      var panel = document.getElementById(panelId);
+      if (!panel) return;
+      var nextOpen = target.getAttribute('aria-expanded') !== 'true';
+      target.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      panel.hidden = !nextOpen;
+      var icon = target.querySelector('.tb-faq-q__icon');
+      if (icon) icon.textContent = nextOpen ? '−' : '+';
+      if (window.__veltronLenis && typeof window.__veltronLenis.resize === 'function') {
+        window.requestAnimationFrame(function () {
+          window.__veltronLenis.resize();
+        });
+      }
+    });
+  })();
+</script>

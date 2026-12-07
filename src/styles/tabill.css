@@ -35,6 +35,40 @@ footer.closing {
   outline-offset: 2px;
 }
 
+/* Minimalist Top-Left Corner Veltron Brand Logo (Inside #hero .wrap, Logo Alone) */
+.tb-hero > .wrap {
+  position: relative;
+}
+
+.tb-brand-logo {
+  position: absolute;
+  top: -54px;
+  left: 0;
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+}
+
+.tb-brand-logo:hover {
+  opacity: 0.86;
+}
+
+.tb-brand-logo__img {
+  display: block;
+  width: 44px;
+  height: 34px;
+  object-fit: contain;
+}
+
+.tb-brand-logo:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 3px;
+}
+
 /* Consistent H3 sizing across marketing subsections */
 main h3 {
   font-size: var(--t-h3);
@@ -61,8 +95,8 @@ main h3 {
     display: block !important;
     height: auto !important;
     min-height: 100svh !important;
-    padding-top: 32px !important;
-    padding-bottom: 56px !important;
+    padding-top: 72px !important;
+    padding-bottom: 52px !important;
   }
 
   main > section.hero > .wrap {
@@ -110,12 +144,16 @@ main h3 {
 @media (max-width: 639px) {
   main > section.hero,
   main > section.hero:has(> :is(.wrap, .container)) {
-    padding-top: 24px !important;
-    padding-bottom: 10px !important;
+    padding-top: 58px !important;
+    padding-bottom: 18px !important;
+  }
+
+  .tb-brand-logo {
+    top: -50px;
   }
 
   main > section.hero .hero-text.hero-split {
-    gap: 28px !important;
+    gap: 16px !important;
   }
 
   .tb-hero .hero-copy > * + * {
@@ -387,26 +425,34 @@ main h3 {
     margin-top: 10px !important;
   }
 
+  #faq {
+    min-height: 100svh !important;
+  }
+
   #faq .section-head--split {
-    gap: 6px !important;
+    gap: 8px !important;
   }
 
   .tb-faq-grid {
-    gap: 0 !important;
+    gap: 2px !important;
+    margin-top: 10px !important;
   }
 
   .tb-faq-entry {
-    padding: 2px 0 !important;
+    padding: 0 !important;
   }
 
-  .tb-faq-entry dt {
+  .tb-faq-q {
+    min-height: 52px !important;
+    padding: 12px 0 !important;
     font-size: 15px !important;
-    line-height: 1.18 !important;
+    line-height: 1.24 !important;
   }
 
-  .tb-faq-entry dd {
-    line-height: 1.22 !important;
-    margin-top: 1px !important;
+  .tb-faq-a {
+    padding: 0 0 10px !important;
+    font-size: 14.5px !important;
+    line-height: 1.32 !important;
   }
 
   .tb-mod-left-suites {
@@ -434,9 +480,17 @@ main h3 {
   }
 
   .tb-mod-spotlight__body {
-    min-height: 286px !important;
+    min-height: 298px !important;
     padding: 10px 12px !important;
     gap: 8px !important;
+  }
+
+  #modules .tb-tables-grid {
+    gap: 4px !important;
+  }
+
+  #modules .tb-table-tile {
+    padding: 5px 6px !important;
   }
 
   .tb-mod-spotlight__foot {
@@ -564,8 +618,8 @@ main h3 {
 /* Desktop hero & section rhythm fine-tuning: responsive vertical breathing room on laptops & desktops */
 @media (min-width: 1024px) {
   main > .hero {
-    padding-top: clamp(32px, 5.5vh, 60px) !important;
-    padding-bottom: clamp(32px, 5vh, 56px) !important;
+    padding-top: clamp(66px, 8vh, 78px) !important;
+    padding-bottom: clamp(28px, 4.2vh, 44px) !important;
   }
 
   main > section:not(.hero) {
@@ -699,7 +753,7 @@ main h3 {
   color: var(--tb-ink);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 16px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -837,19 +891,12 @@ main h3 {
   font-variant-numeric: tabular-nums;
 }
 
-@keyframes tbSlideProgress {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
 @keyframes tbHeroSlideIn {
   from {
-    opacity: 0;
-    translate: 0 8px;
+    opacity: 0.7;
   }
   to {
     opacity: 1;
-    translate: 0 0;
   }
 }
 
@@ -868,19 +915,13 @@ main h3 {
   background-color: var(--tb-orange-solid);
   transform-origin: left center;
   transform: scaleX(0);
-}
-
-.tb-hero-progress__bar.is-running {
-  animation: tbSlideProgress 3.4s linear 1 forwards;
-}
-
-[data-tb-hero-preview].is-paused .tb-hero-progress__bar.is-running {
-  animation-play-state: paused;
+  will-change: transform;
 }
 
 .tb-hero-slides {
   overflow: hidden;
   position: relative;
+  contain: layout style;
 }
 
 @media (min-width: 1024px) {
@@ -900,7 +941,7 @@ main h3 {
 }
 
 .tb-hero-bill:not([hidden]) {
-  animation: tbHeroSlideIn 360ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: tbHeroSlideIn 130ms ease-out both;
 }
 
 .tb-hero-bill[hidden] {
@@ -1126,7 +1167,7 @@ main h3 {
   color: var(--tb-ink);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 20px;
-  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -2026,7 +2067,6 @@ main h3 {
   font-weight: 500;
   color: var(--p-ink);
   cursor: pointer;
-  transition: background-color 160ms ease, color 160ms ease;
 }
 
 .tb-mod-tab__right {
@@ -2184,7 +2224,7 @@ main h3 {
   flex-direction: column;
   gap: 12px;
   min-height: 332px;
-  animation: tbHeroSlideIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  contain: layout style;
 }
 
 .tb-mod-spotlight__desc {
@@ -2356,7 +2396,6 @@ main h3 {
   border-radius: 10px;
   background-color: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.16);
-  transition: border-color 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
 }
 
 .tb-slide-card:hover {
@@ -2405,7 +2444,6 @@ main h3 {
   color: var(--p-ink);
   font: 400 15px/1.38 var(--font-text);
   cursor: pointer;
-  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
 }
 
 .tb-row-tab:hover {
@@ -2429,7 +2467,6 @@ main h3 {
   padding: 3px 8px;
   border-radius: 6px;
   background-color: rgba(255, 255, 255, 0.06);
-  transition: color 180ms ease, background-color 180ms ease;
 }
 
 .tb-row-tab.is-active .tb-row-tab__tag {
@@ -2439,6 +2476,7 @@ main h3 {
 
 .tb-slide-stage {
   position: relative;
+  contain: layout style;
 }
 
 .tb-slide-stage > [data-slide-panel][hidden] {
@@ -2446,16 +2484,7 @@ main h3 {
 }
 
 .tb-slide-stage > [data-slide-panel]:not([hidden]) {
-  animation: tbHeroSlideIn 340ms cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-[data-tb-slideshow].is-paused .tb-hero-progress__bar.is-running,
-.tb-mod-spotlight.is-paused .tb-hero-progress__bar.is-running {
-  animation-play-state: paused;
-}
-
-[data-slide-interval="2800"] .tb-hero-progress__bar.is-running {
-  animation-duration: 2.8s;
+  animation: tbHeroSlideIn 130ms ease-out both;
 }
 
 /* Business Types 6-Col Balanced Bento (Row 1: 3 x span 2; Row 2: 2 x span 3 — zero half-empty row) */
@@ -2521,12 +2550,13 @@ main h3 {
   line-height: 1.48;
 }
 
-/* Open 2-Column Semantic Q&A Grid (zero accordion jump, fits cleanly above 828px) */
+/* Click-to-Reveal 2-Column Q&A Accordion */
 .tb-faq-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px 32px;
-  margin: 0;
+  gap: 12px 36px;
+  margin: 20px 0 0;
+  align-items: stretch;
 }
 
 @media (min-width: 900px) {
@@ -2536,22 +2566,88 @@ main h3 {
 }
 
 .tb-faq-entry {
-  padding: 6px 0;
+  padding: 0;
   border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  height: 100%;
 }
 
 .tb-faq-entry dt {
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-  color: var(--p-ink);
+  margin: 0;
+  flex: 1 0 auto;
+  display: flex;
 }
 
-.tb-faq-entry dd {
-  margin: 3px 0 0;
+.tb-faq-q {
+  width: 100%;
+  min-height: 70px;
+  height: 100%;
+  padding: 19px 0;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  font-family: var(--font-text);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--p-ink);
+  cursor: pointer;
+  transition: color 150ms ease;
+}
+
+.tb-faq-q:hover,
+.tb-faq-q[aria-expanded="true"] {
+  color: #ffffff;
+}
+
+.tb-faq-q__text {
+  min-width: 0;
+}
+
+.tb-faq-q__icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   font-size: 16px;
-  line-height: 1.38;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--p-accent-soft);
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.tb-faq-q:hover .tb-faq-q__icon,
+.tb-faq-q[aria-expanded="true"] .tb-faq-q__icon {
+  border-color: var(--p-accent);
+  background-color: rgba(255, 72, 0, 0.16);
+  color: #ffffff;
+}
+
+.tb-faq-q:focus-visible {
+  outline: 2px solid var(--p-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tb-faq-a {
+  margin: 0;
+  padding: 0 0 16px;
+  font-size: 16px;
+  line-height: 1.45;
   color: var(--p-muted);
+}
+
+.tb-faq-a[hidden] {
+  display: none !important;
 }
 
 /* Enquiry Form Card */
@@ -2651,7 +2747,7 @@ main h3 {
   border-radius: 16px;
   border: 1px solid rgba(255, 255, 255, 0.16);
   padding: 18px;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
   overflow: hidden;
 }
 
@@ -2701,79 +2797,21 @@ body::after {
   will-change: transform;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
   #hero .tb-hero-frame {
-    transform: translate3d(var(--tb-hero-x, 0px), var(--tb-hero-y, 0px), 0) scale(var(--tb-hero-scale, 1));
+    transform: scale(var(--tb-hero-scale, 1));
     transform-origin: center top;
-    will-change: transform;
   }
 
-  #hero .hero-copy {
-    transform: translate3d(var(--tb-hero-copy-x, 0px), var(--tb-hero-copy-y, 0px), 0);
-    will-change: transform;
-  }
-
-  #workflow .span-5,
-  #pos-billing .span-5,
-  #kitchen-tables .span-5,
-  #inventory-costs .span-5,
-  #modules .span-5,
-  #reports .span-5,
-  #demo-enquiry .span-5,
+  #app-preview .tb-window,
   #workflow .tb-ui-card,
   #pos-billing .tb-ui-card,
   #kitchen-tables .tb-ui-card,
   #inventory-costs .tb-ui-card,
   #modules .tb-mod-spotlight,
   #reports .tb-ui-card,
-  #demo-enquiry .tb-form-card,
-  #app-preview .tb-workspace__body,
-  #business-types .tb-biz-card,
-  #inventory-costs .tb-inv-card,
-  #workflow .tb-pipeline-row--btn,
-  #modules .tb-mod-group,
-  #faq .tb-faq-entry {
-    transform: translate3d(var(--tb-x, 0px), var(--tb-y, 0px), 0) scale(var(--tb-scale, 1));
-    transform-origin: center center;
-    will-change: transform;
-    transition: border-color 320ms ease, box-shadow 320ms ease;
-  }
-
-  #app-preview .tb-kpi-grid,
-  #app-preview .tb-split-2,
-  #pos-billing .tb-pos-items,
-  #reports .tb-kpi-grid,
-  #kitchen-tables .tb-tables-grid,
-  #reports .tb-chart-bars,
-  #workflow .tb-pipeline-list,
-  #modules .tb-spot-metrics {
-    transform: translate3d(var(--tb-inner-x, 0px), 0, 0);
-    will-change: transform;
-  }
-
-  #modules .tb-spot-box {
-    transform: translate3d(var(--tb-inner-rx, 0px), 0, 0);
-    will-change: transform;
-  }
-
-  section.is-lenis-active .tb-ui-card,
-  section.is-lenis-active .tb-mod-spotlight,
-  section.is-lenis-active .tb-window {
-    border-color: rgba(255, 72, 0, 0.34);
-  }
-
-  #hero .tb-hero-slides,
-  #kitchen-tables .tb-slide-stage,
-  #inventory-costs .tb-slide-stage,
-  #modules .tb-mod-spotlight__body,
-  #reports .tb-slide-stage {
-    transform: translate3d(0, var(--tb-inner-y, 0px), 0) skewY(calc(var(--tb-vel, 0) * -0.45deg));
-    will-change: transform;
-  }
-
-  #pos-billing .tb-receipt-paper {
-    transform: translate3d(var(--tb-inner-x, 0px), var(--tb-inner-y, 0px), 0) skewY(calc(var(--tb-vel, 0) * -0.45deg));
-    will-change: transform;
+  #demo-enquiry .tb-form-card {
+    transform: translate3d(0, var(--tb-parallax, 0px), 0);
   }
 }
 
@@ -2790,43 +2828,55 @@ body::after {
   }
 
   #hero .tb-hero-frame,
-  #hero .hero-copy,
-  #workflow .span-5,
-  #pos-billing .span-5,
-  #kitchen-tables .span-5,
-  #inventory-costs .span-5,
-  #modules .span-5,
-  #reports .span-5,
-  #demo-enquiry .span-5,
+  #app-preview .tb-window,
   #workflow .tb-ui-card,
   #pos-billing .tb-ui-card,
   #kitchen-tables .tb-ui-card,
   #inventory-costs .tb-ui-card,
   #modules .tb-mod-spotlight,
   #reports .tb-ui-card,
-  #demo-enquiry .tb-form-card,
-  #business-types .tb-biz-card,
-  #inventory-costs .tb-inv-card,
-  #workflow .tb-pipeline-row--btn,
-  #modules .tb-mod-group,
-  #faq .tb-faq-entry,
-  #app-preview .tb-workspace__body,
-  #hero .tb-hero-slides,
-  #pos-billing .tb-receipt-paper,
-  #kitchen-tables .tb-slide-stage,
-  #inventory-costs .tb-slide-stage,
-  #modules .tb-mod-spotlight__body,
-  #reports .tb-slide-stage,
-  #app-preview .tb-kpi-grid,
-  #app-preview .tb-split-2,
-  #pos-billing .tb-pos-items,
-  #reports .tb-kpi-grid,
-  #kitchen-tables .tb-tables-grid,
-  #reports .tb-chart-bars,
-  #workflow .tb-pipeline-list,
-  #modules .tb-spot-metrics,
-  #modules .tb-spot-box {
+  #demo-enquiry .tb-form-card {
     transform: none !important;
     translate: none !important;
+  }
+}
+
+/* Unified Lenis word-by-word scroll illumination across all section copy */
+.tb-sw {
+  color: #94949e;
+}
+
+.tb-sw.is-lit {
+  color: #ffffff;
+}
+
+strong .tb-sw.is-lit,
+.tb-accent-word .tb-sw.is-lit {
+  color: #ff6a33;
+}
+
+.mo-wh .mo-w {
+  color: #94949e !important;
+  transition: none !important;
+}
+
+.mo-wh .mo-w.is-on {
+  color: #ffffff !important;
+}
+
+.mo-wh strong .mo-w.is-on {
+  color: #ff6a33 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tb-sw,
+  .mo-wh .mo-w {
+    color: #ffffff !important;
+    transition: none !important;
+  }
+
+  strong .tb-sw,
+  .mo-wh strong .mo-w {
+    color: #ff6a33 !important;
   }
 }
